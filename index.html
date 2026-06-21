@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- GitHub Pages移动端适配 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跨文化视角下的端午 | 创新电子网页小报</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", SimSun, serif;
+            background: #f8f3e8;
+            color: #2c2c2c;
+            line-height: 1.8;
+        }
+        /* 顶部国风头部 本地图 */
+        header {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(rgba(0,60,20,0.7), rgba(0,60,20,0.7)), url("img/banner.webp");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-shadow: 0 2px 8px #000;
+        }
+        header h1 {
+            font-size: 48px;
+            letter-spacing: 12px;
+            margin-bottom: 12px;
+        }
+        header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        /* 侧边导航 */
+        .sidebar {
+            position: fixed;
+            top: 340px;
+            left: 20px;
+            width: 180px;
+            background: #0f5132;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        .sidebar h3 {
+            color: #fff;
+            margin-bottom: 16px;
+            text-align: center;
+            border-bottom: 1px solid #ffffff44;
+            padding-bottom: 8px;
+        }
+        .sidebar a {
+            display: block;
+            color: #e8f5e9;
+            text-decoration: none;
+            padding: 10px 8px;
+            margin: 6px 0;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .sidebar a:hover {
+            background: #fff;
+            color: #0f5132;
+        }
+        /* 主容器 */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            margin-left: 240px;
+            padding: 0 30px;
+        }
+        section {
+            background: #fff;
+            padding: 30px;
+            margin-bottom: 35px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        section h2 {
+            color: #0f5132;
+            border-left: 6px solid #0f5132;
+            padding-left: 14px;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+        /* 双栏图文 */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 25px 0;
+        }
+        .col-img {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #eee;
+            min-height: 260px;
+        }
+        .col-img img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .col-img img:hover {
+            transform: scale(1.05);
+        }
+        /* 自动轮播 */
+        .slide-box {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            border-radius: 12px;
+            position: relative;
+            margin: 20px 0;
+            background: #eee;
+        }
+        .slide-wrap {
+            width: 300%;
+            height: 100%;
+            display: flex;
+            animation: slide 16s infinite linear;
+        }
+        .slide-item {
+            width: 100%;
+            height: 100%;
+        }
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            33% { transform: translateX(-100%); }
+            66% { transform: translateX(-200%); }
+            100% { transform: translateX(0); }
+        }
+        /* 音频模块 */
+        .audio-box {
+            background: #e8f5e9;
+            padding: 16px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .audio-box span {
+            color: #0f5132;
+            font-weight: bold;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+        /* 手机端适配 */
+        @media screen and (max-width:900px) {
+            .sidebar {
+                position: static;
+                width: 90%;
+                margin: 20px auto;
+            }
+            .container {
+                margin-left: auto;
+            }
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>跨文化视角下的端午</h1>
+        <p>打破传统小报形式 · 国风电子网页作品</p>
+    </header>
+
+    <div class="sidebar">
+        <h3>目录导航</h3>
+        <a href="#origin">一、端午本源：中华传统内核</a>
+        <a href="#korea">二、韩国江陵端午祭</a>
+        <a href="#vietnam">三、越南端午民俗</a>
+        <a href="#japan">四、日本男孩端午</a>
+        <a href="#oversea">五、海外华人端午传承</a>
+        <a href="#think">六、文化思辨：同源不同韵</a>
+    </div>
+
+    <div class="container">
+        <!-- 轮播图（严格匹配你的后缀 slide1.jfif / slide2.webp / slide3.jfif） -->
+        <div class="slide-box">
+            <div class="slide-wrap">
+                <div class="slide-item">
+                    <img src="img/slide1.jfif" alt="龙舟竞渡">
+                </div>
+                <div class="slide-item">
+                    <img src="img/slide2.webp" alt="韩国江陵端午祭">
+                </div>
+                <div class="slide-item">
+                    <img src="img/slide3.jfif" alt="各国端午美食">
+                </div>
+            </div>
+        </div>
+
+        <!-- 本地音频 -->
+        <div class="audio-box">
+            <span>🎵 国风端午背景音乐：</span>
+            <audio controls loop>
+                <source src="audio/bg.mp3" type="audio/mpeg">
+                浏览器不支持音频播放
+            
+        </div>
+
+        <!-- 中华端午板块 -->
+        <section id="origin">
+            <h2>一、端午本源：中华传统内核</h2>
+            <div class="two-col">
+                <div>
+                    <p>端午节为农历五月初五，又称端阳节，拥有两千余年历史。起源包含多元传说：纪念爱国诗人屈原、伍子胥，以及孝女曹娥投江救父的故事。</p>
+                    <p>核心传统习俗：赛龙舟、食粽子、悬挂艾草菖蒲、佩戴香囊、饮雄黄酒、沐兰汤，核心精神为驱邪防疫、追思先贤、阖家安康。</p>
+                </div>
+                <div class="col-img">
+                    <img src="img/origin.webp" alt="传统端午艾草香囊">
+                </div>
+            </div>
+        </section>
+
+        <!-- 韩国江陵端午 -->
+        <section id="korea">
+            <h2>二、韩国江陵端午祭</h2>
+            <div class="two-col">
+                <div class="col-img">
+                    <img src="img/korea.webp" alt="江陵端午巫俗表演">
+                </div>
+                <div>
+                    <p>江陵端午祭2005年入选人类非物质文化遗产，与中国端午同源但民俗完全独立：祭祀山神，而非屈原。</p>
+                    <p>特色活动：巫堂祭祀、荡秋千、摔跤、官奴假面舞；饮食为艾草糕，无吃粽子传统，保留大量本土原始巫俗文化。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 越南端午 -->
+        <section id="vietnam">
+            <h2>三、越南端午民俗</h2>
+            <p>越南端午核心诉求为驱虫解毒，民间称“杀虫节”。当日家家户户食用黄糯米饭、乌梅酒；孩童手腕系五色丝线，采集蟾蜍入药。</p>
+            <p>当地同样流传屈原传说，但仪式侧重民间医药养生，会在家中摆放草药、艾草净化居所，龙舟赛事多在南方湄公河流域举办。</p>
+        </section>
+
+        <!-- 日本男孩节 -->
+        <section id="japan">
+            <h2>四、日本男孩端午（五月五日）</h2>
+            <div class="two-col">
+                <div>
+                    <p>日本公历5月5日端午，现定为「男孩节」，祈福孩童强健成长。完全脱离屈原文化，融合本土武士文化。</p>
+                    <p>标志性习俗：悬挂鲤鱼旗、摆放武士人偶、泡菖蒲浴；点心为柏饼、粽子，菖蒲被视作驱邪强身的草本。</p>
+                </div>
+                <div class="col-img">
+                    <img src="img/japan.webp" alt="日本鲤鱼旗">
+                </div>
+            </div>
+        </section>
+
+        <!-- 海外华人端午 -->
+        <section id="oversea">
+            <h2>五、海外华人端午传承</h2>
+            <p>东南亚、欧美华人社区完整保留中华端午内核，同时产生本土化创新：</p>
+            <ul style="margin-left:20px;margin-top:12px;">
+                <li>东南亚：万人龙舟大赛，榴莲、椰丝风味改良粽子</li>
+                <li>欧美城市唐人街：端午市集、汉服巡游、屈原文化宣讲</li>
+                <li>创意改良：巧克力粽、芝士咸肉粽、西式下午茶搭配粽子</li>
+            </ul>
+        </section>
+
+        <!-- 文化思辨 -->
+        <section id="think">
+            <h2>六、文化思辨：同源不同韵</h2>
+            <p>东亚各国端午民俗源自古代中华文化传播，但经过千年本土演化，形成各自独立完整的民俗体系。</p>
+            <p>我们需要区分：文化传播≠文化归属。各国节日承载本土民众的生活记忆与精神寄托，跨文化视角下应当尊重多元民俗，同时传承好属于中国端午的先贤精神与传统根脉。</p>
+        </section>
+    </div>
+
+    <footer>
+        创新电子网页小报 | 跨文化视角下的端午 | GitHub Pages展示作品
+    </footer>
+</body>
+</html>
